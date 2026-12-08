@@ -164,7 +164,7 @@ export default function App() {
         activePage={activePage}
         setActivePage={navigateTo}
         user={user}
-        onGoogleSignIn={handleGoogleSignIn}
+        onGoogleSignIn={() => setIsAuthModalOpen(true)}
         onLogout={handleLogout}
       />
 
@@ -194,7 +194,7 @@ export default function App() {
         {activePage === 'payments' && (
           <PaymentsUI
             user={user}
-            onOpenLogin={handleGoogleSignIn}
+            onOpenLogin={() => setIsAuthModalOpen(true)}
             onLogout={handleLogout}
             userMinutes={user ? user.minutes : 0}
             setUserMinutes={handleUserMinutesChange}

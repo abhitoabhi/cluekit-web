@@ -1,17 +1,46 @@
 import React, { useState } from 'react';
-import { EyeOff, CheckCircle2, Lock } from 'lucide-react';
+import { EyeOff, CheckCircle2, Lock, Mail } from 'lucide-react';
+import { supabase } from '../lib/supabase';
 
 export default function GoogleAuthModal({ isOpen, onClose, onGoogleSignIn }) {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [showEmailLogin, setShowEmailLogin] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [authError, setAuthError] = useState('');
 
   if (!isOpen) return null;
 
   const handleGoogleSignIn = async () => {
+    setAuthError('');
     setIsLoggingIn(true);
     try {
       if (onGoogleSignIn) await onGoogleSignIn();
     } catch (err) {
       console.error('Login error:', err);
+      setAuthError(err?.message || 'Google Sign-In failed.');
+    } finally {
+      setIsLoggingIn(false);
+    }
+  };
+
+  const handleEmailSignIn = async (e) => {
+    e.preventDefault();
+    if (!email.trim() || !password) {
+      setAuthError('Please enter both email and password.');
+      return;
+    }
+    setAuthError('');
+    setIsLoggingIn(true);
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+      if (error) throw error;
+      onClose?.();
+    } catch (err) {
+      setAuthError(err?.message || 'Invalid email or password.');
     } finally {
       setIsLoggingIn(false);
     }
@@ -34,17 +63,17 @@ export default function GoogleAuthModal({ isOpen, onClose, onGoogleSignIn }) {
 
           <h2 className="text-xl font-extrabold text-slate-900">Sign in to ClueKit AI</h2>
           <p className="text-xs text-slate-500 mt-1">
-            Use the same Google account as your ClueKit Desktop app
+            Use the same account as your ClueKit Desktop app
           </p>
         </div>
 
-        <div className="p-6 space-y-5">
+        <div className="p-6 space-y-4">
           <button
             onClick={handleGoogleSignIn}
             disabled={isLoggingIn}
             className="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-900 font-bold text-sm shadow-sm flex items-center justify-center gap-3 transition-all active:scale-95 disabled:opacity-70"
           >
-            {isLoggingIn ? (
+            {isLoggingIn && !showEmailLogin ? (
               <>
                 <div className="w-4 h-4 border-2 border-slate-700 border-t-transparent rounded-full animate-spin"></div>
                 <span>Connecting to Google...</span>
@@ -61,6 +90,61 @@ export default function GoogleAuthModal({ isOpen, onClose, onGoogleSignIn }) {
               </>
             )}
           </button>
+
+          {/* Toggle for Email & Password Sign-In */}
+          <div className="text-center">
+            <button
+              type="button"
+              onClick={() => {
+                setShowEmailLogin((v) => !v);
+                setAuthError('');
+              }}
+              className="text-xs font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              <span>{showEmailLogin ? 'Hide Email Sign-In' : 'Sign in with Email & Password'}</span>
+            </button>
+          </div>
+
+          {showEmailLogin && (
+            <form onSubmit={handleEmailSignIn} className="space-y-3 pt-1 border-t border-slate-100">
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-600 mb-1">Email</label>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  required
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-600 mb-1">Password</label>
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  required
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={isLoggingIn}
+                className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition-all disabled:opacity-60"
+              >
+                {isLoggingIn ? 'Signing in...' : 'Sign In'}
+              </button>
+            </form>
+          )}
+
+          {authError && (
+            <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700 text-center">
+              {authError}
+            </div>
+          )}
 
           <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 text-xs text-slate-600">
             <div className="flex items-center gap-1.5 text-emerald-700 font-bold text-[11px] uppercase tracking-wider">
