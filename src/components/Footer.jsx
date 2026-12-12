@@ -13,7 +13,7 @@ export default function Footer({ onNavigate }) {
                 <EyeOff className="w-4 h-4" />
               </div>
               <span className="text-base font-bold text-slate-900 tracking-tight">
-                ClueKit<span className="text-blue-600">.ai</span>
+                ClueKit<span className="text-blue-600"> AI</span>
               </span>
             </div>
             <p className="text-slate-500 text-xs leading-relaxed">

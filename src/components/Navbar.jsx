@@ -35,7 +35,7 @@ export default function Navbar({ activePage, setActivePage, user, onGoogleSignIn
           <div>
             <div className="flex items-center gap-1.5">
               <span className="text-lg font-extrabold tracking-tight text-slate-900">
-                ClueKit<span className="text-blue-600">.ai</span>
+                ClueKit<span className="text-blue-600"> AI</span>
               </span>
             </div>
             <p className="text-[10px] uppercase font-bold tracking-widest text-slate-500 font-mono">
