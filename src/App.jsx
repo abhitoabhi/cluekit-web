@@ -75,14 +75,17 @@ export default function App() {
         'User',
       email: supabaseUser.email,
       avatar: supabaseUser.user_metadata?.avatar_url || supabaseUser.user_metadata?.picture || '',
-      minutes: 0,
     };
-    setUser(baseUser);
+    setUser((prev) => ({
+      ...baseUser,
+      // Preserve existing minutes across tab-focus / token-refresh events so it never flashes 0
+      minutes: prev && prev.id === supabaseUser.id ? prev.minutes : null,
+    }));
 
     const creditData = await fetchUserCredits(supabaseUser.id, supabaseUser.email);
     setUser((prev) =>
       prev && prev.id === supabaseUser.id
-        ? { ...prev, minutes: creditData?.remaining_minutes ?? 0 }
+        ? { ...prev, minutes: creditData?.remaining_minutes ?? prev.minutes ?? 0 }
         : prev
     );
   }, []);

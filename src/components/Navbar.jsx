@@ -129,13 +129,15 @@ export default function Navbar({ activePage, setActivePage, user, onGoogleSignIn
                 onClick={() => setActivePage('payments')}
                 title="Click to buy more credits"
                 className={`px-3 py-1.5 rounded-full text-xs font-bold border flex items-center gap-1.5 transition-all ${
-                  (user.minutes || 0) <= 0
+                  user.minutes === null
+                    ? 'bg-slate-50 text-slate-500 border-slate-200'
+                    : (user.minutes || 0) <= 0
                     ? 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
                     : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
                 }`}
               >
                 <Zap className="w-3.5 h-3.5" />
-                <span>{user.minutes ?? 0} min</span>
+                <span>{user.minutes === null ? '…' : `${user.minutes} min`}</span>
               </button>
 
               {/* Google-Style Account Avatar Button */}
