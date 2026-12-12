@@ -67,7 +67,7 @@ export default function Footer({ onNavigate }) {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <span>DPDP Act 2023 Compliant</span>
             <span>·</span>
-            <span>Grievance &amp; Support: support@cluekit.ai</span>
+            <span>Grievance &amp; Support: support@cluekit.in</span>
           </div>
         </div>
       </div>

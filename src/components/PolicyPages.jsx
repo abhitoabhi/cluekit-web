@@ -45,11 +45,11 @@ export default function PolicyPages({ page, onBack, onOpenPayments, onDownload }
         },
         {
           heading: '4. Your Rights Under India DPDP Act, 2023',
-          body: 'As a Data Principal, you have the right to: (a) access a summary of your personal data, (b) request correction or updating of inaccurate data, (c) withdraw consent and request complete erasure/deletion of your account and data, and (d) nominate an individual to exercise rights on your behalf. Email support@cluekit.ai to exercise any of these rights.',
+          body: 'As a Data Principal, you have the right to: (a) access a summary of your personal data, (b) request correction or updating of inaccurate data, (c) withdraw consent and request complete erasure/deletion of your account and data, and (d) nominate an individual to exercise rights on your behalf. Email support@cluekit.in to exercise any of these rights.',
         },
         {
           heading: '5. Grievance Officer (IT Rules 2021 & DPDP Act 2023)',
-          body: 'Grievance Officer: ClueKit Support Team | Email: support@cluekit.ai | Response Time: All privacy and data grievances are acknowledged within 48 hours and resolved within 15 days.',
+          body: 'Grievance Officer: ClueKit Support Team | Email: support@cluekit.in | Response Time: All privacy and data grievances are acknowledged within 48 hours and resolved within 15 days.',
         },
       ],
     },
@@ -68,7 +68,7 @@ export default function PolicyPages({ page, onBack, onOpenPayments, onDownload }
         },
         {
           heading: '3. Unused Credit Refund Eligibility & Timeline',
-          body: 'Unused credit packs purchased within the last 7 days are eligible for a full refund if technical issues prevented you from using the ClueKit Desktop app. Email support@cluekit.ai with your registered email and Razorpay Order ID. Approved refunds are processed within 5–7 business days to your original payment source.',
+          body: 'Unused credit packs purchased within the last 7 days are eligible for a full refund if technical issues prevented you from using the ClueKit Desktop app. Email support@cluekit.in with your registered email and Razorpay Order ID. Approved refunds are processed within 5–7 business days to your original payment source.',
         },
       ],
     },
@@ -79,11 +79,11 @@ export default function PolicyPages({ page, onBack, onOpenPayments, onDownload }
       sections: [
         {
           heading: 'Customer, Billing & Grievance Support',
-          body: 'Support Email: support@cluekit.ai | Operating Hours: Monday – Saturday, 10:00 AM – 7:00 PM IST | Operating Country: India.',
+          body: 'Support Email: support@cluekit.in | Operating Hours: Monday – Saturday, 10:00 AM – 7:00 PM IST | Operating Country: India.',
         },
         {
           heading: 'Payment Verification & Refund Help',
-          body: 'If you completed a Razorpay payment and have not received credits within 2 minutes, or wish to request an eligible refund or DPDP data deletion, please email support@cluekit.ai with your registered Google email and Razorpay Order ID.',
+          body: 'If you completed a Razorpay payment and have not received credits within 2 minutes, or wish to request an eligible refund or DPDP data deletion, please email support@cluekit.in with your registered Google email and Razorpay Order ID.',
         },
       ],
     },
@@ -175,7 +175,7 @@ export default function PolicyPages({ page, onBack, onOpenPayments, onDownload }
           {page === 'contact' && (
             <div className="mt-8 p-4 rounded-xl bg-blue-50 border border-blue-100 flex items-center gap-3 text-xs text-blue-900">
               <Clock className="w-4 h-4 text-blue-600 shrink-0" />
-              <span>Direct support email: <strong>support@cluekit.ai</strong> — Mon to Sat, 10 AM – 7 PM IST.</span>
+              <span>Direct support email: <strong>support@cluekit.in</strong> — Mon to Sat, 10 AM – 7 PM IST.</span>
             </div>
           )}
         </div>

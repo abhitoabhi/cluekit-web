@@ -83,8 +83,8 @@ export default function FAQSection() {
         <div className="mt-10 text-center p-5 bg-slate-50 rounded-xl border border-slate-200">
           <p className="text-sm text-slate-600">
             Have more questions? Contact support at{' '}
-            <a href="mailto:support@cluekit.ai" className="text-blue-600 font-semibold hover:underline">
-              support@cluekit.ai
+            <a href="mailto:support@cluekit.in" className="text-blue-600 font-semibold hover:underline">
+              support@cluekit.in
             </a>
           </p>
         </div>
