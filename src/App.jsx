@@ -207,7 +207,12 @@ export default function App() {
             page={activePage}
             onBack={() => navigateTo('home')}
             onOpenPayments={() => navigateTo('payments')}
-            onDownload={() => alert('ClueKit Desktop Installer (.exe / .dmg) download started!')}
+            onDownload={() => {
+              const url =
+                import.meta.env.VITE_DOWNLOAD_WIN_URL ||
+                'https://github.com/abhitoabhi/cluekit-electron/releases/latest/download/ClueKit-AI-Setup-0.1.0.exe';
+              window.open(url, '_blank', 'noopener,noreferrer');
+            }}
           />
         )}
       </main>

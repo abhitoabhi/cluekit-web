@@ -143,17 +143,28 @@ export default function PolicyPages({ page, onBack, onOpenPayments, onDownload }
           </div>
 
           {page === 'download' && (
-            <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row gap-3">
-              <button
-                onClick={onDownload}
-                className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-all"
+            <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row flex-wrap gap-3">
+              <a
+                href={import.meta.env.VITE_DOWNLOAD_WIN_URL || 'https://github.com/abhitoabhi/cluekit-electron/releases/latest/download/ClueKit-AI-Setup-0.1.0.exe'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-all"
               >
                 <Download className="w-4 h-4" />
-                <span>Download for Windows / macOS</span>
-              </button>
+                <span>Download for Windows (.exe)</span>
+              </a>
+              <a
+                href={import.meta.env.VITE_DOWNLOAD_MAC_URL || 'https://github.com/abhitoabhi/cluekit-electron/releases/latest/download/ClueKit-AI-0.1.0-arm64.dmg'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-all"
+              >
+                <Download className="w-4 h-4" />
+                <span>Download for macOS (.dmg)</span>
+              </a>
               <button
                 onClick={onOpenPayments}
-                className="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm flex items-center justify-center gap-2 transition-all"
+                className="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm flex items-center justify-center gap-2 transition-all"
               >
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                 <span>Buy Credits First</span>
