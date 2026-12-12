@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://cluekit.ai/</loc><priority>1.0</priority><changefreq>weekly</changefreq></url>
-  <url><loc>https://cluekit.ai/credits</loc><priority>0.9</priority><changefreq>weekly</changefreq></url>
-  <url><loc>https://cluekit.ai/download</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://cluekit.ai/terms</loc><priority>0.5</priority><changefreq>yearly</changefreq></url>
-  <url><loc>https://cluekit.ai/privacy</loc><priority>0.5</priority><changefreq>yearly</changefreq></url>
-  <url><loc>https://cluekit.ai/refund-policy</loc><priority>0.5</priority><changefreq>yearly</changefreq></url>
-  <url><loc>https://cluekit.ai/contact</loc><priority>0.6</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://cluekit.in/</loc><priority>1.0</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://cluekit.in/credits</loc><priority>0.9</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://cluekit.in/download</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://cluekit.in/terms</loc><priority>0.5</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://cluekit.in/privacy</loc><priority>0.5</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://cluekit.in/refund-policy</loc><priority>0.5</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://cluekit.in/contact</loc><priority>0.6</priority><changefreq>yearly</changefreq></url>
 </urlset>

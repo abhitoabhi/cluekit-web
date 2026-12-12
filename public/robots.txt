@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cluekit.ai/sitemap.xml
+Sitemap: https://cluekit.in/sitemap.xml
