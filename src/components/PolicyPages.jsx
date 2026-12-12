@@ -146,7 +146,7 @@ export default function PolicyPages({ page, onBack, onOpenPayments, onDownload }
             <div className="mt-8 pt-6 border-t border-slate-200 space-y-4">
               <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                 <a
-                  href={import.meta.env.VITE_DOWNLOAD_WIN_URL || 'https://github.com/abhitoabhi/cluekit-electron/releases/latest/download/ClueKit-AI-Setup-0.1.0.exe'}
+                  href={import.meta.env.VITE_DOWNLOAD_WIN_URL || 'https://github.com/abhitoabhi/cluekit-electron/releases/latest/download/ClueKit-AI-Setup.exe'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-all"
@@ -155,7 +155,7 @@ export default function PolicyPages({ page, onBack, onOpenPayments, onDownload }
                   <span>Download for Windows (.exe)</span>
                 </a>
                 <a
-                  href={import.meta.env.VITE_DOWNLOAD_MAC_URL || 'https://github.com/abhitoabhi/cluekit-electron/releases/latest/download/ClueKit-AI-0.1.0-arm64.dmg'}
+                  href={import.meta.env.VITE_DOWNLOAD_MAC_URL || 'https://github.com/abhitoabhi/cluekit-electron/releases/latest/download/ClueKit-AI-arm64.dmg'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-all"
