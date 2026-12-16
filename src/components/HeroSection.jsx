@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, EyeOff, Mic, Sparkles, ArrowRight, Zap, Play, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, EyeOff, Mic, Sparkles, ArrowRight, Zap, Play, CheckCircle2, Users } from 'lucide-react';
 
 export default function HeroSection({ onOpenPayments, onOpenDemo }) {
   return (
@@ -60,8 +60,19 @@ export default function HeroSection({ onOpenPayments, onOpenDemo }) {
           </button>
         </div>
 
+        {/* Social Proof Pill */}
+        <div className="mt-6 flex items-center justify-center">
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-50/90 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-medium shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <Users className="w-4 h-4 text-emerald-700 shrink-0" />
+            <span>
+              Used by <strong className="font-bold text-slate-900">240+ students</strong> for campus placements &amp; live interviews
+            </span>
+          </div>
+        </div>
+
         {/* Quick Trust Highlights */}
-        <div className="mt-14 pt-8 border-t border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-5 text-left max-w-4xl mx-auto">
+        <div className="mt-10 pt-8 border-t border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-5 text-left max-w-4xl mx-auto">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
             <div>
