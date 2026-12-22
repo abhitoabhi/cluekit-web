@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import LiveCopilotDemo from './components/LiveCopilotDemo';
 import FeaturesSection from './components/FeaturesSection';
 import HowItWorks from './components/HowItWorks';
 import PricingSection from './components/PricingSection';
@@ -176,16 +175,12 @@ export default function App() {
           <>
             <HeroSection
               user={user}
+              onDownload={handleDownload}
               onOpenPayments={() => {
                 if (!user) setIsAuthModalOpen(true);
                 else navigateTo('payments');
               }}
-              onOpenDemo={() => {
-                const el = document.getElementById('demo');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
             />
-            <LiveCopilotDemo />
             <FeaturesSection />
             <HowItWorks onDownload={handleDownload} />
             <PricingSection onSelectPack={handleSelectPack} />
